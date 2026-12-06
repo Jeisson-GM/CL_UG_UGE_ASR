@@ -1,0 +1,228 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="CL_UG_UGE_ASR.Resource" GeneratedClassName="UISettings">
+  <Profiles />
+  <Settings>
+    <Setting Name="FORM_TYPE_OIGN" Type="System.String" Scope="User">
+      <Value Profile="(Default)">65214</Value>
+    </Setting>
+    <Setting Name="UI_BUTTON_OK_OIGN" Type="System.String" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="UI_CMB_SERIE_OIGN" Type="System.String" Scope="User">
+      <Value Profile="(Default)">30</Value>
+    </Setting>
+    <Setting Name="UI_CMB_SERIECALIDAD_NNM1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">U_URG_DocCalidad</Value>
+    </Setting>
+    <Setting Name="UI_EDIT_ARTICULO_COL_IGN1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="UI_EDIT_ALMACEN_COL_IGN1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">15</Value>
+    </Setting>
+    <Setting Name="UI_MTX_CONTENIDO_OIGN" Type="System.String" Scope="User">
+      <Value Profile="(Default)">13</Value>
+    </Setting>
+    <Setting Name="DBDATASOURCES_IGN1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">IGN1</Value>
+    </Setting>
+    <Setting Name="DBDATASOURCES_ARTICULO_COL" Type="System.String" Scope="User">
+      <Value Profile="(Default)">ItemCode</Value>
+    </Setting>
+    <Setting Name="DBDATASOURCES_CANTIDAD_COL" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Quantity</Value>
+    </Setting>
+    <Setting Name="DBDATASOURCES_ALMACEN_COL" Type="System.String" Scope="User">
+      <Value Profile="(Default)">WhsCode</Value>
+    </Setting>
+    <Setting Name="DBDATASOURCES_PRECIO_COL" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Price</Value>
+    </Setting>
+    <Setting Name="UI_EDIT_FECHA_OIGN" Type="System.String" Scope="User">
+      <Value Profile="(Default)">9</Value>
+    </Setting>
+    <Setting Name="RCD_ART_CUENTAEXISTENCIAS" Type="System.String" Scope="User">
+      <Value Profile="(Default)">CntExistencias</Value>
+    </Setting>
+    <Setting Name="RCD_ART_GRUPO" Type="System.String" Scope="User">
+      <Value Profile="(Default)">GrupoArticulo</Value>
+    </Setting>
+    <Setting Name="RCD_ART_SN" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SNSociedad</Value>
+    </Setting>
+    <Setting Name="RCD_ART_COSTOPROMEDIO" Type="System.String" Scope="User">
+      <Value Profile="(Default)">AvgPrice</Value>
+    </Setting>
+    <Setting Name="RCD_ALM_SERIE" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Series</Value>
+    </Setting>
+    <Setting Name="RCD_ALM_CODIGO" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Almacen</Value>
+    </Setting>
+    <Setting Name="UDF_TERCERO_RI" Type="System.String" Scope="User">
+      <Value Profile="(Default)">U_SCL_CodSN</Value>
+    </Setting>
+    <Setting Name="UDF_TERCERO_SM" Type="System.String" Scope="User">
+      <Value Profile="(Default)">U_SCL_CodeSN</Value>
+    </Setting>
+    <Setting Name="DBDATASOURCES_OBTN" Type="System.String" Scope="User">
+      <Value Profile="(Default)">OBTN</Value>
+    </Setting>
+    <Setting Name="RCD_RP_SERIE" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Series</Value>
+    </Setting>
+    <Setting Name="RCD_RP_FECHA" Type="System.String" Scope="User">
+      <Value Profile="(Default)">DocDate</Value>
+    </Setting>
+    <Setting Name="RCD_RP_LIN_ARTICULO" Type="System.String" Scope="User">
+      <Value Profile="(Default)">ItemCode</Value>
+    </Setting>
+    <Setting Name="RCD_RP_LIN_CANTIDAD" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Quantity</Value>
+    </Setting>
+    <Setting Name="RCD_RP_LIN_ALMACEN" Type="System.String" Scope="User">
+      <Value Profile="(Default)">WhsCode</Value>
+    </Setting>
+    <Setting Name="RCD_RP_LOTES_COD" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Lote</Value>
+    </Setting>
+    <Setting Name="RCD_RP_LOTES_CANT" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Cantidad</Value>
+    </Setting>
+    <Setting Name="RCD_RP_LOTES_ART" Type="System.String" Scope="User">
+      <Value Profile="(Default)">CodigoArt</Value>
+    </Setting>
+    <Setting Name="RCD_DOC_BASEENTRY" Type="System.String" Scope="User">
+      <Value Profile="(Default)">BaseEntry</Value>
+    </Setting>
+    <Setting Name="RCD_OIGE_DOCTOTAL" Type="System.String" Scope="User">
+      <Value Profile="(Default)">DocTotal</Value>
+    </Setting>
+    <Setting Name="UI_EDIT_NUMDOC_OIGN" Type="System.String" Scope="User">
+      <Value Profile="(Default)">7</Value>
+    </Setting>
+    <Setting Name="FORM_TYPE_OIGE" Type="System.String" Scope="User">
+      <Value Profile="(Default)">65213</Value>
+    </Setting>
+    <Setting Name="UI_MATRIX_ART_CODIGO" Type="System.String" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="UI_MATRIX_ART_CANTIDAD" Type="System.String" Scope="User">
+      <Value Profile="(Default)">9</Value>
+    </Setting>
+    <Setting Name="UI_MATRIX_ART_ALMACEN" Type="System.String" Scope="User">
+      <Value Profile="(Default)">15</Value>
+    </Setting>
+    <Setting Name="RCD_ART_CUENTABALANCE" Type="System.String" Scope="User">
+      <Value Profile="(Default)">CntBalance</Value>
+    </Setting>
+    <Setting Name="RCD_ART_AJUSTECUENTA" Type="System.String" Scope="User">
+      <Value Profile="(Default)">U_URG_CntaAjsute</Value>
+    </Setting>
+    <Setting Name="FORM_TYPE_OWOR" Type="System.String" Scope="User">
+      <Value Profile="(Default)">65211</Value>
+    </Setting>
+    <Setting Name="UI_CMB_ESTADO_OWOR" Type="System.String" Scope="User">
+      <Value Profile="(Default)">10</Value>
+    </Setting>
+    <Setting Name="UI_CMB_BANDERAMUESTREO_OWOR" Type="System.String" Scope="User">
+      <Value Profile="(Default)">U_URG_MuestreoAplicado</Value>
+    </Setting>
+    <Setting Name="UI_BUTTON_OK_OWOR" Type="System.String" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="RCD_DOC_ESTADO_OWOR" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Status</Value>
+    </Setting>
+    <Setting Name="RCD_DOC_BANDERA_OWOR" Type="System.String" Scope="User">
+      <Value Profile="(Default)">U_URG_MuestreoAplicado</Value>
+    </Setting>
+    <Setting Name="UI_MTX_CONTENIDO_OWOR" Type="System.String" Scope="User">
+      <Value Profile="(Default)">37</Value>
+    </Setting>
+    <Setting Name="UI_MATRIX_ART_CODIGO_WOR1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">4</Value>
+    </Setting>
+    <Setting Name="UI_MATRIX_ART_CANTIDADREQ_WOR1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">14</Value>
+    </Setting>
+    <Setting Name="UI_MATRIX_ART_ALMACEN_WOR1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">10</Value>
+    </Setting>
+    <Setting Name="UI_EDIT_FECHAOF_OWOR" Type="System.String" Scope="User">
+      <Value Profile="(Default)">24</Value>
+    </Setting>
+    <Setting Name="UI_EDIT_NUMDOC_OWOR" Type="System.String" Scope="User">
+      <Value Profile="(Default)">18</Value>
+    </Setting>
+    <Setting Name="RCD_OP_DOCENTRY" Type="System.String" Scope="User">
+      <Value Profile="(Default)">DocEntry</Value>
+    </Setting>
+    <Setting Name="UI_BUTTON_CALCULOPUREZA_OWOR" Type="System.String" Scope="User">
+      <Value Profile="(Default)">btnCalPrza</Value>
+    </Setting>
+    <Setting Name="UI_EDIT_MTX_COL_WOR1_TIPO" Type="System.String" Scope="User">
+      <Value Profile="(Default)">1880000002</Value>
+    </Setting>
+    <Setting Name="UI_MATRIX_ART_LOTE_WOR1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">U_URG_Lote</Value>
+    </Setting>
+    <Setting Name="UI_MATRIX_ART_PUREZA_WOR1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">U_URG_Pureza</Value>
+    </Setting>
+    <Setting Name="UI_MATRIX_ART_CNTLOTE_WOR1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">U_URG_CantidadLote</Value>
+    </Setting>
+    <Setting Name="UI_MATRIX_ART_CNTLOTEPUREZA_WOR1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">U_URG_CntLotePureza</Value>
+    </Setting>
+    <Setting Name="UI_MATRIX_ART_CNTCALCULADA_WOR1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">U_URG_Cantidad</Value>
+    </Setting>
+    <Setting Name="UI_MATRIX_ART_CNTPENDIENTE_WOR1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">U_URG_Pendiente</Value>
+    </Setting>
+    <Setting Name="UI_MATRIX_ART_CNTTEORICA_WOR1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">U_URG_CntTeorica</Value>
+    </Setting>
+    <Setting Name="RCD_LOTE_CODIGO" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Lote</Value>
+    </Setting>
+    <Setting Name="RCD_LOTE_ALMACEN" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Almacen</Value>
+    </Setting>
+    <Setting Name="RCD_LOTE_CNTDISPONIBLE" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Disponible</Value>
+    </Setting>
+    <Setting Name="RCD_LOTE_PRCNTPUREZA" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Pureza</Value>
+    </Setting>
+    <Setting Name="RCD_LOTE_FECHAVENCIMIENTO" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Fecha Ven.</Value>
+    </Setting>
+    <Setting Name="UI_MATRIX_ART_ID_WOR1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">0</Value>
+    </Setting>
+    <Setting Name="UI_MATRIX_ART_CMBAUTOMATICO_WOR1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">U_URG_LineaAutomatico</Value>
+    </Setting>
+    <Setting Name="RCD_UDF_ART_MUESTRA_COD" Type="System.String" Scope="User">
+      <Value Profile="(Default)">U_URG_ArtMuestra</Value>
+    </Setting>
+    <Setting Name="RCD_ALM_CODIGO_CP" Type="System.String" Scope="User">
+      <Value Profile="(Default)">AlmacenCP</Value>
+    </Setting>
+    <Setting Name="RCD_DOC_BANDERA_OIGN" Type="System.String" Scope="User">
+      <Value Profile="(Default)">U_URG_CldSalida</Value>
+    </Setting>
+    <Setting Name="RCD_DOC_BANDERA_OIGE" Type="System.String" Scope="User">
+      <Value Profile="(Default)">U_URG_CldAsiento</Value>
+    </Setting>
+    <Setting Name="UI_BUTTON_REINTENTO_OIGN" Type="System.String" Scope="User">
+      <Value Profile="(Default)">btnRnIGN</Value>
+    </Setting>
+    <Setting Name="UI_BUTTON_REINTENTO_OIGE" Type="System.String" Scope="User">
+      <Value Profile="(Default)">btnRnIGE</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

@@ -1,0 +1,49 @@
+﻿<BOM>
+	<BO>
+		<AdmInfo>
+			<Object>152</Object>
+			<Version>2</Version>
+		</AdmInfo>
+		<UserFieldsMD>
+			<row>
+				<Name>URG_DocCalidad</Name>
+				<Type>db_Alpha</Type>
+				<Size>1</Size>
+				<Description>Doc. Calidad</Description>
+				<SubType>st_None</SubType>
+				<TableName>NNM1</TableName>
+				<EditSize>1</EditSize>
+				<Mandatory>tNO</Mandatory>
+				<LinkedSystemObject>null</LinkedSystemObject>
+				<ValidValuesMD>
+					<row>
+						<Value>Y</Value>
+						<Description>Yes</Description>
+					</row>
+					<row>
+						<Value>N</Value>
+						<Description>No</Description>
+					</row>
+				</ValidValuesMD>
+			</row>
+		</UserFieldsMD>
+	</BO>
+	<BO>
+		<AdmInfo>
+			<Object>152</Object>
+			<Version>2</Version>
+		</AdmInfo>
+		<UserFieldsMD>
+			<row>
+				<Name>URG_AlmCldSM</Name>
+				<Type>db_Alpha</Type>
+				<Size>8</Size>
+				<Description>Almacén Salida de Mercancía</Description>
+				<SubType>st_None</SubType>
+				<TableName>@URG_ALMACENES_CLD</TableName>
+				<EditSize>8</EditSize>
+				<LinkedSystemObject>ulWarehouses</LinkedSystemObject>
+			</row>
+		</UserFieldsMD>
+	</BO>
+</BOM>

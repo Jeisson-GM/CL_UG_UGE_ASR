@@ -1,0 +1,15 @@
+﻿<BOM>
+	<BO>
+		<AdmInfo>
+			<Object>153</Object>
+			<Version>2</Version>
+		</AdmInfo>
+		<UserTablesMD>
+			<row>
+				<TableName>URG_ALMACENES_CLD</TableName>
+				<TableDescription>Almacenes proceso de calidad</TableDescription>
+				<TableType>bott_NoObject</TableType>
+			</row>
+		</UserTablesMD>
+	</BO>
+</BOM>

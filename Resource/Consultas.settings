@@ -1,0 +1,237 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="CL_UG_UGE_ASR.Resource" GeneratedClassName="Consultas">
+  <Profiles />
+  <Settings>
+    <Setting Name="CntasArticuloIGN1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SELECT * FROM (
+SELECT DISTINCT
+CASE WHEN T3."ItmsGrpNam" LIKE '%MATERIA PRIMA%' THEN 'MP' 
+WHEN T3."ItmsGrpNam" LIKE '%MATERIAL ENVASE%' THEN 'ME'
+WHEN T3."ItmsGrpNam" LIKE '%MATERIAL EMPAQUE%' THEN 'MQ'
+ELSE null END "GrupoArticulo",
+CASE WHEN T8."NewAcctDe" = 'Y' 
+THEN 
+	CASE WHEN T2."InvntItem" = 'Y' THEN T6."StockAct" ELSE null END 
+ELSE 
+	CASE WHEN T2."InvntItem" = 'Y' 
+	THEN 
+		CASE WHEN T2."GLMethod" = 'C' THEN T3."BalInvntAc"  --Grupo de articulos
+		WHEN T2."GLMethod" = 'L' THEN T5."BalInvntAc" -- Nivel de articulo
+		WHEN T2."GLMethod" = 'W' THEN T4."BalInvntAc" -- Almacén
+		END
+	ELSE 
+		CASE WHEN T2."GLMethod" = 'C' THEN T3."ExpensesAc"  --Grupo de articulos
+		WHEN T2."GLMethod" = 'L' THEN T5."ExpensesAc" -- Nivel de articulo
+		WHEN T2."GLMethod" = 'W' THEN T4."ExpensesAc" -- Almacén
+		END
+	END 
+END "CntExistencias",
+CASE WHEN T8."NewAcctDe" = 'Y' 
+THEN 
+	CASE WHEN T2."InvntItem" = 'Y' THEN T6."BalanceAct" ELSE null END --Cuenta compensación mercancías
+ELSE 
+	CASE WHEN T2."InvntItem" = 'Y' 
+	THEN 
+		CASE WHEN T2."GLMethod" = 'C' THEN T3."BalInvntAc"  --Grupo de articulos
+		WHEN T2."GLMethod" = 'L' THEN T5."BalInvntAc" -- Nivel de articulo
+		WHEN T2."GLMethod" = 'W' THEN T4."BalInvntAc" -- Almacén
+		END
+	ELSE 
+		CASE WHEN T2."GLMethod" = 'C' THEN T3."ExpensesAc"  --Grupo de articulos
+		WHEN T2."GLMethod" = 'L' THEN T5."ExpensesAc" -- Nivel de articulo
+		WHEN T2."GLMethod" = 'W' THEN T4."ExpensesAc" -- Almacén
+		END
+	END 
+END "CntBalance",
+T5."AvgPrice",
+T5."OnHand",
+(SELECT "CardCode" FROM OCRD L0 WHERE L0."LicTradNum" = T8."TaxIdNum" AND L0."CardType" = 'S') "SNSociedad"
+FROM OITM T2
+JOIN OITB T3 -- Determinaciòn de cuentas 'Grupo De Articulos'
+ON T2."ItmsGrpCod" = T3."ItmsGrpCod"
+JOIN OITW T5 -- Determinaciòn de cuentas 'Nivel de artículo'
+ON T2."ItemCode" = T5."ItemCode"
+JOIN OWHS T4 -- Determinaciòn de cuentas 'Almacèn'
+ON T5."WhsCode" = T4."WhsCode"
+LEFT JOIN OGAR T6 ON T3."ItmsGrpCod" = T6."ItmsGrpCod" AND LEFT(T6."PeriodCat",4) LIKE TO_VARCHAR('{0}', 'YYYY') 
+AND T6."UpdateDate" = (SELECT MAX("UpdateDate") FROM OITB L0 LEFT JOIN OGAR L1 ON L0."ItmsGrpCod" = L1."ItmsGrpCod" 
+WHERE LEFT(L1."PeriodCat",4) LIKE TO_VARCHAR('{0}', 'YYYY') AND L1."ItmsGrpCod" = T6."ItmsGrpCod") --AND T6."CreateDate" = MAX(T6."CreateDate")
+CROSS JOIN OADM T8
+WHERE T2."ItemCode" = '{1}'
+AND T5."WhsCode" = '{2}'
+) LL 
+WHERE IFNULL(LL."CntExistencias",'') &lt;&gt; '' AND IFNULL(LL."GrupoArticulo",'') &lt;&gt; ''</Value>
+    </Setting>
+    <Setting Name="SeriesCalidad" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SELECT * FROM (
+--Salida de MPrcancía
+SELECT 'SM' "TipoDoc", T0."Series", T0."SeriesName", T1."U_URG_AlmCldSM" "Almacen", 1 "Orden" 
+FROM NNM1 T0 
+INNER JOIN (SELECT Z0."U_URG_AlmCldSM", '60' "TipoDoc" FROM "@URG_ALMACENES_CLD" Z0 WHERE Z0."Code" = '{0}') T1 ON T0."ObjectCode" =  T1."TipoDoc"
+WHERE T0."U_URG_DocCalidad" = 'Y'
+
+UNION ALL  
+--Revalorización de Inventario
+SELECT 'RI' "TipoDoc", T0."Series", T0."SeriesName", T1."U_URG_AlmCldRI" "Almacen", 2 "Orden" 
+FROM NNM1 T0
+INNER JOIN (SELECT Z0."U_URG_AlmCldRI", '162' "TipoDoc" FROM "@URG_ALMACENES_CLD" Z0 WHERE Z0."Code" = '{0}') T1 ON T0."ObjectCode" =  T1."TipoDoc"
+WHERE T0."U_URG_DocCalidad" = 'Y'
+
+UNION ALL  
+--Entrada de Mercancía
+SELECT 'EM' "TipoDoc", T0."Series", T0."SeriesName", T1."U_URG_AlmCldEM" "Almacen", 3 "Orden" 
+FROM NNM1 T0
+INNER JOIN (SELECT Z0."U_URG_AlmCldEM", '59' "TipoDoc" FROM "@URG_ALMACENES_CLD" Z0 WHERE Z0."Code" = '{0}') T1 ON T0."ObjectCode" =  T1."TipoDoc"
+WHERE T0."U_URG_DocCalidad" = 'Y'
+) LL 
+WHERE IFNULL("Series",0) &lt;&gt; 0
+ORDER BY LL."Orden" ASC</Value>
+    </Setting>
+    <Setting Name="GestionadoPorLotes" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SELECT "ManBtchNum" FROM OITM WHERE "ItemCode" = '{0}'</Value>
+    </Setting>
+    <Setting Name="ConsultarLotesRP" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SELECT DISTINCT 
+	T1."ItemCode" "CodigoArt", 
+	T1."Quantity" "Cantidad",
+	CASE WHEN T6."ManBtchNum" = 'Y' THEN T12."BatchNum" WHEN T6."ManSerNum" = 'Y' THEN T10."LotNumber" ELSE '' END AS "Lote",
+	CASE WHEN T6."ManBtchNum" = 'Y' THEN T12."ExpDate" WHEN T6."ManSerNum" = 'Y' THEN T10."ExpDate" ELSE '' END AS "Fecha Ven."
+	FROM OIGN T0
+	INNER JOIN IGN1 T1 ON T0."DocEntry" = T1."DocEntry" 
+	LEFT JOIN OITM T6 ON T1."ItemCode" = T6."ItemCode" 
+	LEFT JOIN OITL T8 ON T8."DocEntry" = T0."DocEntry" AND T8."DocType" = T0."ObjType" AND T8."DocLine" = T1."LineNum"
+	LEFT JOIN ITL1 T9 ON T8."LogEntry" = T9."LogEntry"
+	LEFT JOIN OSRN T10 ON T9."MdAbsEntry" = T10."AbsEntry"
+	LEFT JOIN IBT1 T11 ON T11."BaseEntry" = T0."DocEntry" AND T11."ItemCode" = T1."ItemCode"
+	LEFT JOIN OIBT T12 ON T12."BatchNum"=T11."BatchNum" 
+	WHERE T0."DocEntry"  = '{0}' AND T1."ItemCode" = '{1}'</Value>
+    </Setting>
+    <Setting Name="ConsultarRP" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SELECT 
+T0."Series",
+T0."DocDate",
+T1."ItemCode",
+T1."Quantity",
+T1."WhsCode"
+FROM OIGN T0
+INNER JOIN IGN1 T1 ON T0."DocEntry" = T1."DocEntry"
+INNER JOIN NNM1 T2 ON T0."Series" = T2."Series"
+WHERE T2."U_URG_DocCalidad" = 'Y'
+AND T0."DocEntry" = '{0}'</Value>
+    </Setting>
+    <Setting Name="BaseEntryOIGN" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SELECT T0."DocEntry", T0."LineNum", T0."BaseType", T0."BaseEntry", T0."ItemCode", T1."DocNum", T1."DocDate" 
+FROM IGN1 T0  
+INNER JOIN OIGN T1 ON T0."DocEntry" = T1."DocEntry" 
+WHERE T1."DocEntry" = {0} AND T0."BaseType" = 202</Value>
+    </Setting>
+    <Setting Name="ArtMuestraEP" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SELECT IFNULL("U_URG_ArtMuestra",'')
+FROM OITM T0
+WHERE T0."ItemCode" = '{1}'</Value>
+    </Setting>
+    <Setting Name="CuentaAjusteEP" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SELECT "U_URG_CntaAjsute"
+FROM "@URG_ARTMUESTRA_CLD"
+WHERE "Code" = '{0}'</Value>
+    </Setting>
+    <Setting Name="LineasAjusteEP" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SELECT CASE WHEN T1."Debit" &gt; 0 THEN T1."Debit" ELSE T1."Credit" END "Monto",
+T1."DebCred" "Movimiento"
+FROM OJDT T0
+INNER JOIN JDT1 T1 ON T0."TransId" = T1."TransId"
+WHERE T0."TransId" = (
+SELECT Z0."TransId" 
+FROM OIGE Z0 
+WHERE "DocEntry" = {0}
+AND "ObjType" = {1}
+UNION ALL
+SELECT Z0."TransId" 
+FROM OIGN Z0 
+WHERE "DocEntry" = {0}
+AND "ObjType" = {1}
+UNION ALL
+SELECT Z0."TransId"
+FROM OWOR Z0
+WHERE "DocEntry" = {0}
+AND "ObjType" = {1})
+AND T1."Account" = '{2}'</Value>
+    </Setting>
+    <Setting Name="ObtenerEstadoOF" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SELECT T0."Status", T0."U_URG_MuestreoAplicado"
+FROM OWOR T0 
+WHERE T0."DocEntry" = {0}</Value>
+    </Setting>
+    <Setting Name="ConsultarOF" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SELECT DISTINCT T1."DocEntry"
+FROM IGE1 T0
+INNER JOIN OWOR T1 ON T0."BaseEntry" = T1."DocEntry"
+AND T0."BaseType" = 202
+WHERE T0."DocEntry" = {0}</Value>
+    </Setting>
+    <Setting Name="DocTotalOIGE" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SELECT IFNULL(SUM(T0."DocTotal"), 0) AS "DocTotal"
+FROM OIGE T0
+WHERE T0."DocEntry" IN (
+    SELECT DISTINCT T1."DocEntry"
+    FROM IGE1 T1
+    WHERE T1."BaseEntry" = {0} AND T1."BaseType" = 202
+)</Value>
+    </Setting>
+    <Setting Name="ObtenerLotesVencimiento" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SELECT TOP 1 * FROM (
+SELECT DISTINCT T0."BatchNum" "Lote", T0."ExpDate" "Fecha Ven.", T0."WhsCode" "Almacen", T2."MnfSerial" "Pureza", T0."Quantity" AS "Disponible"
+FROM OIBT T0
+INNER JOIN OITM T1 ON T0."ItemCode" = T1."ItemCode"
+LEFT JOIN (SELECT Z0."MnfSerial",Z0."ItemCode", Z0."DistNumber" 
+FROM OBTN Z0 
+--WHERE Z0."Quantity" &lt;&gt; 0
+) T2 ON T0."ItemCode" = T2."ItemCode" AND T0."BatchNum" = T2."DistNumber" 
+WHERE T0."ItemCode" = '{0}'
+AND T0."WhsCode" = '{1}'
+AND T0."BatchNum" NOT IN ({2})
+AND T0."Quantity" &gt;= 1
+AND T1."ItmsGrpCod" IN (101)
+AND (T1."QryGroup9" = 'Y' OR T1."QryGroup11" = 'Y')
+AND IFNULL(T0."ExpDate",'') &lt;&gt; ''
+AND IFNULL(T2."MnfSerial",'') &lt;&gt; ''
+AND IFNULL(T0."WhsCode",'') &lt;&gt; ''
+ORDER BY T0."ExpDate" DESC
+)</Value>
+    </Setting>
+    <Setting Name="ObtenerLotesVencimiento_Lote" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SELECT TOP 1 * FROM (
+SELECT DISTINCT T0."BatchNum" "Lote", T0."ExpDate" "Fecha Ven.", T0."WhsCode" "Almacen", T2."MnfSerial" "Pureza", T0."Quantity" AS "Disponible"
+FROM OIBT T0
+INNER JOIN OITM T1 ON T0."ItemCode" = T1."ItemCode"
+LEFT JOIN (SELECT Z0."MnfSerial",Z0."ItemCode", Z0."DistNumber" 
+FROM OBTN Z0 
+--WHERE Z0."Quantity" &lt;&gt; 0
+) T2 ON T0."ItemCode" = T2."ItemCode" AND T0."BatchNum" = T2."DistNumber" 
+WHERE T0."ItemCode" = '{0}'
+AND T0."WhsCode" = '{1}'
+AND T0."BatchNum" = '{2}'
+AND T0."Quantity" &gt;= 1
+AND T1."ItmsGrpCod" IN (101)
+AND (T1."QryGroup9" = 'Y' OR T1."QryGroup11" = 'Y')
+AND IFNULL(T0."ExpDate",'') &lt;&gt; ''
+AND IFNULL(T2."MnfSerial",'') &lt;&gt; ''
+AND IFNULL(T0."WhsCode",'') &lt;&gt; ''
+ORDER BY T0."ExpDate" DESC
+)</Value>
+    </Setting>
+    <Setting Name="EsConversanteOActivo" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SELECT "ItemCode" FROM OITM T0 
+WHERE T0."ItemCode" = '{0}'
+AND (T0."QryGroup9" = 'Y' OR T0."QryGroup11" = 'Y')</Value>
+    </Setting>
+    <Setting Name="AlmacenEM" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SELECT
+    IFNULL(ALM."U_URG_AlmCldEM", '') AS "Almacen",
+    IFNULL(ALM."U_URG_AlmCldCP", '') AS "AlmacenCP"
+FROM "@URG_ALMACENES_CLD" ALM
+INNER JOIN OITB GRP ON ALM."Name" = GRP."ItmsGrpNam"
+WHERE GRP."ItmsGrpCod" = {0}</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>
